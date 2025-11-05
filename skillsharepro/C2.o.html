@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSharePro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header -->
+  <header class="text-center py-6 shadow-md bg-white">
+    <h1 class="text-4xl font-bold">SkillSharePro</h1>
+    <p class="text-lg text-gray-600">Freelancer Portfolio Showcase</p>
+  </header>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+    <!-- Profile Section -->
+    <section class="max-w-4xl mx-auto my-8 p-6 bg-white shadow-lg rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">👤 Profile</h2>
+      <p><strong>Name:</strong> Abhishek C </p>
+      <p><strong>Role:</strong> Web Developer & Designer</p>
+      <p><strong>Bio:</strong> Passionate about crafting beautiful and functional websites.</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="max-w-4xl mx-auto my-8 p-6 bg-white shadow-lg rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">🛠️ Skills</h2>
+      <ul class="grid grid-cols-2 gap-4 list-disc pl-5">
+        <li>HTML5 & CSS3</li>
+        <li>JavaScript</li>
+        <li>Tailwind CSS</li>
+        <li>React</li>
+      </ul>
+    </section>
+
+    <!-- Project Gallery -->
+    <section class="max-w-4xl mx-auto my-8 p-6 bg-white shadow-lg rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">📁 Projects</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="bg-gray-50 p-4 shadow rounded">
+          <h3 class="font-bold">Portfolio Website</h3>
+          <p>Responsive site built with Tailwind CSS.</p>
+        </div>
+        <div class="bg-gray-50 p-4 shadow rounded">
+          <h3 class="font-bold">E-commerce App</h3>
+          <p>React-based shopping platform with cart functionality.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="max-w-4xl mx-auto my-8 p-6 bg-white shadow-lg rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">📬 Contact Me</h2>
+      <form id="contactForm" class="grid gap-4">
+        <input type="text" id="name" placeholder="Your Name" class="border p-2 rounded" required />
+        <input type="email" id="email" placeholder="Your Email" class="border p-2 rounded" required />
+        <textarea id="message" placeholder="Your Message" class="border p-2 rounded" required></textarea>
+        <button type="submit" class="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Thank You Message (Hidden by default) -->
+  <section id="ThankYou" class="hidden flex items-center justify-center h-screen bg-green-100">
+    <div class="text-center bg-white p-8 rounded shadow-lg">
+      <h1 class="text-3xl font-bold text-green-600">Thank You!</h1>
+      <p class="mt-4 text-gray-700">Your message has been sent successfully.</p>
+    </div>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+
+      // Hide main content and show thank you message
+      document.getElementById("MainContent").style.display = "none";
+      document.getElementById("ThankYou").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
